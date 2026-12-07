@@ -61,26 +61,35 @@ public class QueuePractice {
     }
 
 //    LinkedList<Player> players = new LinkedList<>();
+//        players.add(new Player("Karel"));
+//        players.add(new Player("Pepa"));
+//        players.add(new Player("Franta"));
+//        players.add(new Player("Mirek"));
+//        players.add(new Player("Marek"));
 //
-//    players.add(new Player("Karel"));
-//    players.add(new Player("Pepa"));
-//    players.add(new Player("Franta"));
-//    players.add(new Player("Mirek"));
-//    players.add(new Player("Marek smolik"));
+//        //teoreticky linked list podporuje vsechny tyto metody
+//        //je slusne vyslovne napsat, ze jde o frontu - byt je to navic
+//        Queue<Player> playerQueue = players;
 //
-//    // Nativni zpusob fronty
-//    Queue<Player> playerQueue = players;
-//    while(!playerQueue.isEmpty()) {
-//        current = playerQueue.poll();
-//        System.out.println("Currently playing: " + current.name);
+//        Player current;
 //
-//        // prezil
-//        if(Math.random() > 0.16) {
-//            playerQueue.offer(current);
-//        } else {
-//            System.out.println(current + " is lucky...");
+//        //while (!playerQueue.isEmpty()){ // by zabilo vsechny :(
+//        while (playerQueue.size() > 1){
+//            current = playerQueue.poll();
+//            System.out.println("Currently playing: " + current.name);
+//            dramaticPause(500);
+//
+//            //prezil
+//            if (Math.random() > 0.16){
+//                System.out.println(current.name + " is lucky this time");
+//                playerQueue.offer(current);
+//            } else {
+//                System.out.println(current.name + " is outta game");
+//            }
 //        }
-//    }
+//        System.out.println("Winner is " + playerQueue.poll().name);
+//
+//        //procvic: napiste scoreboard vsech, za kazde prezite kolo maji + 100 bodu
 
 }
 
