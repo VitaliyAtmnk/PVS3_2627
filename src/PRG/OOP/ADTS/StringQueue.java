@@ -32,6 +32,29 @@ public class StringQueue {
         first = first.next;
         return toReturn;
     }
+
+    String peek() {
+
+        if (first == null) return null;
+        return first.data;
+    }
+
+    int getSize() {
+
+        int counter = 1;
+
+        QueueLink iterator = first;
+
+        if (iterator == null) return 0;
+
+        while (iterator.next != null) {
+
+            counter++;
+            iterator = iterator.next;
+        }
+
+        return counter;
+    }
 }
 
 class QueueLink {
