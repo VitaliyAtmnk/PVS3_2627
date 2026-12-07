@@ -10,6 +10,7 @@ public class QueuePractice {
             throw new RuntimeException(e);
         }
     }
+    
     public static void main(String[] args) {
 //        StringQueue queue = new StringQueue();
 //        queue.enqueue("Test");
