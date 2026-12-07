@@ -66,6 +66,7 @@ public class QueueRacing {
         while(!finishLine.isEmpty()){
             System.out.println(poradi++ + ". " + finishLine.poll());
         }
+        System.out.println(ElectricCar.totalBatteryCharge);
     }
 
 
@@ -78,7 +79,9 @@ class ElectricCar {
     private int chargingSpeed;
     private final int MAX_BATTERY_CAPACITY;
     private int lapCount;
-    public int chargeCount;
+    private int chargeCount;
+    public static int totalBatteryCharge;
+
 
     public ElectricCar(String name, int batteryCapacity, int consumption, int chargingSpeed) {
         this.name = name;
@@ -155,6 +158,7 @@ class ElectricCar {
         int remainingLapse = QueueRacing.LAP_COUNT - lapCount;
         batteryCapacity = Math.min(remainingLapse * chargingSpeed, MAX_BATTERY_CAPACITY);
         chargeCount++;
+        totalBatteryCharge += batteryCapacity;
     }
 
     public void drive() {
