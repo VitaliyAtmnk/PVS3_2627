@@ -53,35 +53,40 @@ public class QueueTest {
         tasks.add(new Task("Patch security vulnerabilities", 80));
         tasks.add(new Task("Calibrate display", 30));
 
-        while (!tasks.isEmpty()){
-            Employee current = employees.peek();
-            Task currentTask = tasks.peek();
+        while (!employees.isEmpty()){
+            Employee current = employees.poll();
+            System.out.println(current);
+            Queue<Task>currentTasks = new LinkedList<>(tasks);
+            while(!currentTasks.isEmpty()){
 
-            if (current.canWork(currentTask)){
-                current.work(currentTask);
-                tasks.poll();
+                Task currentTask = currentTasks.peek();
 
+                if (current.canWork(currentTask)){
+                    System.out.println(current.name + " is performing task: " + currentTask.taskName);
+                    current.work(currentTask);
+                    System.out.println("Remaining time: " + current.freeTime);
+                    currentTasks.poll();
+
+                }
+                else {
+                  break;
+
+                }
             }
-            else {
-                employees.poll();
+            System.out.println(current);
 
-            }
-            System.out.println(currentTask);
-            System.out.println("Pocet udelanych tasku: " + current.totalAmounOfTasks + " "+ current);
+
 
 
         }
-
-
-
     }
 
 }
 class Employee{
     String name;
     int freeTime;
-    int totalReward;
-    final int REWARD = 10;
+    int totalReward = 0;
+
     int totalAmounOfTasks;
 
     public Employee(String name, int freeTime) {
@@ -94,12 +99,16 @@ class Employee{
         return "Employee{" +
                 "name='" + name + '\'' +
                 ", freeTime=" + freeTime +
+                ", totalReward=" + totalReward +
+                ", totalAmounOfTasks=" + totalAmounOfTasks +
                 '}';
     }
+
     public void work(Task t){
 
         freeTime-=t.completeTime;
         totalAmounOfTasks++;
+        totalReward+=QueueTest.REWARD_Value;
 
 
     }
@@ -116,11 +125,4 @@ class Task{
         this.completeTime = completeTime;
     }
 
-    @Override
-    public String toString() {
-        return "Task{" +
-                "taskName='" + taskName + '\'' +
-                ", completeTime=" + completeTime +
-                '}';
-    }
 }
