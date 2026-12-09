@@ -1,6 +1,8 @@
 package exams.oop.queue;
 
+import java.util.ArrayList;
 import java.util.LinkedList;
+import java.util.List;
 import java.util.Queue;
 
 public class QueueTest {
@@ -34,6 +36,7 @@ public class QueueTest {
 
         Queue<Employee> employees = new LinkedList<>();
         Queue<Task> tasks = new LinkedList<>();
+        List<Employee> finished = new ArrayList<>();
 
           //odkomentujte následující řádky
         employees.add(new Employee("Jarmil", 600));
@@ -61,24 +64,32 @@ public class QueueTest {
         tasks.add(new Task("Patch security vulnerabilities", 80));
         tasks.add(new Task("Calibrate display", 30));
 
-        while (!employees.isEmpty()){
-            Employee first = employees.poll();
-            System.out.println(first);
+        while (!employees.isEmpty() && !tasks.isEmpty()){
+            Employee firstEmployee = employees.poll();
+            Task firstTask = tasks.peek();
 
-            while (!tasks.isEmpty()){
-                Task firstTask = tasks.poll();
+            if (firstEmployee.canDoTask(firstTask)){
+                tasks.poll();
 
-                if (first.canDoTask(firstTask)){
-                    tasks.poll();
-                    first.totalReward += first.PLUSTOTALREWARD;
-                    first.taskCount++;
-                    first.freeTime--;
-                }
+                firstEmployee.freeTime -= firstTask.completeTime;
+                firstEmployee.totalReward += REWARD_Value;
+                firstEmployee.taskCount++;
+
+                employees.offer(firstEmployee);
+            }
+            else {
+                finished.add(firstEmployee);
             }
         }
-        for (Employee e : employees){
-            System.out.println("Employee: " + e.name + "totalReward: " + e.totalReward + "taskCount" + e.taskCount);
+
+        while (!employees.isEmpty()) {
+            finished.add(employees.poll());
         }
+
+        for (Employee e : finished){
+            System.out.println(e + ", taskCount=" + e.taskCount + ", totalReward=" + e.totalReward);
+        }
+        System.out.println("Zbývající úkoly: " + tasks.size());
     }
 }
 
@@ -88,7 +99,6 @@ class Employee{
     int totalReward;
     int taskCount;
 
-    public final int PLUSTOTALREWARD = 10;
 
     public Employee(String name, int freeTime) {
         this.name = name;
