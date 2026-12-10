@@ -1,6 +1,5 @@
 package vlastni.examy.oop;
 
-
 import java.util.LinkedList;
 import java.util.Queue;
 
@@ -13,7 +12,7 @@ public class QueueTest {
 
          2. Vytvořte frontu employees a tasks
            - vezměte zaměstnance z fronty a přidělte mu task
-           - za každý task dostane fixní odměnu, což je konstanta
+           - za každý task dostane fixní odměnu, což je konstanta 
            - pokud task může vypracovat, tak to udělá,
              jinak zaměstnance odebereme s fronty
            - jakmile jsou všechny tasky hotové, nebo zaměstnanci již nemají volný čas
@@ -24,10 +23,10 @@ public class QueueTest {
 
         */
 
-        //připravte proměnné employees & tasks, oboje fronty
-        Queue<Employee> employees = new LinkedList<>();
-        Queue<Task> tasks = new LinkedList<>();
-        //odkomentujte následující řádky
+          //připravte proměnné employees & tasks, oboje fronty
+            Queue<Employee> employees = new LinkedList<>();
+            Queue<Task> tasks = new LinkedList<>();
+          //odkomentujte následující řádky
         employees.add(new Employee("Jarmil", 600));
         employees.add(new Employee("Boris", 480));
         employees.add(new Employee("Lukas", 360));
@@ -53,40 +52,34 @@ public class QueueTest {
         tasks.add(new Task("Patch security vulnerabilities", 80));
         tasks.add(new Task("Calibrate display", 30));
 
-        while (!employees.isEmpty()){
-            Employee current = employees.poll();
-            System.out.println(current);
-            Queue<Task>currentTasks = new LinkedList<>(tasks);
-            while(!currentTasks.isEmpty()){
+        while (!tasks.isEmpty()){
+          Employee current = employees.peek();
+          Task currentTask = tasks.peek();
 
-                Task currentTask = currentTasks.peek();
+            if (current.canWork()){
+              current.work(currentTask);
+                tasks.poll();
 
-                if (current.canWork(currentTask)){
-                    System.out.println(current.name + " is performing task: " + currentTask.taskName);
-                    current.work(currentTask);
-                    System.out.println("Remaining time: " + current.freeTime);
-                    currentTasks.poll();
+          }
+            else {
+                employees.poll();
 
-                }
-                else {
-                  break;
-
-                }
             }
-            System.out.println(current);
-
-
-
+            System.out.println("Pocet udelanych tasku: " + current.totalAmounOfTasks + " "+ current);
+            System.out.println(currentTask);
 
         }
+
+
+
     }
 
 }
 class Employee{
     String name;
     int freeTime;
-    int totalReward = 0;
-
+    int totalReward;
+    final int REWARD = 10;
     int totalAmounOfTasks;
 
     public Employee(String name, int freeTime) {
@@ -99,23 +92,19 @@ class Employee{
         return "Employee{" +
                 "name='" + name + '\'' +
                 ", freeTime=" + freeTime +
-                ", totalReward=" + totalReward +
-                ", totalAmounOfTasks=" + totalAmounOfTasks +
                 '}';
     }
-
     public void work(Task t){
 
-        freeTime-=t.completeTime;
-        totalAmounOfTasks++;
-        totalReward+=QueueTest.REWARD_Value;
+            freeTime-=t.completeTime;
+            totalAmounOfTasks++;
 
 
     }
-    public boolean canWork(Task t){
+    public boolean canWork(){
 
-        return freeTime>=t.completeTime;
-    }}
+    return freeTime>=0;
+}}
 class Task{
     String taskName;
     int completeTime;
@@ -125,4 +114,11 @@ class Task{
         this.completeTime = completeTime;
     }
 
+    @Override
+    public String toString() {
+        return "Task{" +
+                "taskName='" + taskName + '\'' +
+                ", completeTime=" + completeTime +
+                '}';
+    }
 }
