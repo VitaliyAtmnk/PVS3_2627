@@ -1,9 +1,15 @@
 package exams.oop.queue;
 
+
+
 public class QueueTest {
     public static final int REWARD_Value = 190;
 
+
+
     public static void main(String[] args) {
+
+
         /*
         TODO:
          1. Vytvořte třídy

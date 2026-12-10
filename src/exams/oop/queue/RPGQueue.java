@@ -63,6 +63,6 @@ public class RPGQueue {
         //kdo vyhral? 
         if (team1.isEmpty()) {
             System.out.println("Team 2 wins the battle!");
-        } 
+        }
     }
 }
