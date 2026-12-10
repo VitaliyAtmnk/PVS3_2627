@@ -1,5 +1,10 @@
 package exams.oop.queue;
 
+import javax.management.Query;
+import java.util.ArrayList;
+import java.util.LinkedList;
+import java.util.Queue;
+
 public class QueueTest {
     public static final int REWARD_Value = 190;
 
@@ -28,34 +33,83 @@ public class QueueTest {
 
         */
           //připravte proměnné employees & tasks, oboje fronty
+        Queue<Task> tasks = new LinkedList<>();
+        Queue<Employee> employees = new LinkedList<>();
+
 
           //odkomentujte následující řádky
-//        employees.add(new Employee("Jarmil", 600));
-//        employees.add(new Employee("Boris", 480));
-//        employees.add(new Employee("Lukas", 360));
-//
-//        tasks.add(new Task("Exchange cables", 60));
-//        tasks.add(new Task("Update OS", 45));
-//        tasks.add(new Task("Install antivirus", 30));
-//        tasks.add(new Task("Replace hard drive", 120));
-//        tasks.add(new Task("Clean workstation", 20));
-//        tasks.add(new Task("Configure network", 90));
-//        tasks.add(new Task("Test hardware", 50));
-//        tasks.add(new Task("Set up printer", 25));
-//        tasks.add(new Task("Troubleshoot Wi-Fi", 35));
-//        tasks.add(new Task("Backup files", 75));
-//        tasks.add(new Task("Assemble PC", 150));
-//        tasks.add(new Task("Optimize performance", 40));
-//        tasks.add(new Task("Create user accounts", 15));
-//        tasks.add(new Task("Train new staff", 180));
-//        tasks.add(new Task("Remove malware", 55));
-//        tasks.add(new Task("Upgrade RAM", 25));
-//        tasks.add(new Task("Set up email client", 20));
-//        tasks.add(new Task("Reset passwords", 10));
-//        tasks.add(new Task("Patch security vulnerabilities", 80));
-//        tasks.add(new Task("Calibrate display", 30));
+        employees.add(new Employee("Jarmil", 600));
+        employees.add(new Employee("Boris", 480));
+        employees.add(new Employee("Lukas", 360));
 
+        tasks.add(new Task("Exchange cables", 60));
+        tasks.add(new Task("Update OS", 45));
+        tasks.add(new Task("Install antivirus", 30));
+        tasks.add(new Task("Replace hard drive", 120));
+        tasks.add(new Task("Clean workstation", 20));
+        tasks.add(new Task("Configure network", 90));
+        tasks.add(new Task("Test hardware", 50));
+        tasks.add(new Task("Set up printer", 25));
+        tasks.add(new Task("Troubleshoot Wi-Fi", 35));
+        tasks.add(new Task("Backup files", 75));
+        tasks.add(new Task("Assemble PC", 150));
+        tasks.add(new Task("Optimize performance", 40));
+        tasks.add(new Task("Create user accounts", 15));
+        tasks.add(new Task("Train new staff", 180));
+        tasks.add(new Task("Remove malware", 55));
+        tasks.add(new Task("Upgrade RAM", 25));
+        tasks.add(new Task("Set up email client", 20));
+        tasks.add(new Task("Reset passwords", 10));
+        tasks.add(new Task("Patch security vulnerabilities", 80));
+        tasks.add(new Task("Calibrate display", 30));
 
+        Task currentTask;
+        Employee currentEmployee;
+
+        ArrayList<Employee> doneGuys = new ArrayList<>();
+
+        while (!employees.isEmpty() && !tasks.isEmpty()){
+            currentEmployee = employees.poll();
+            doneGuys.add(currentEmployee);
+            currentTask = tasks.peek();
+            while (currentEmployee.freeTime >= currentTask.duration){
+                currentEmployee.reward += REWARD_Value;
+                currentEmployee.freeTime -= currentTask.duration;
+                currentEmployee.tasksDone++;
+                tasks.poll();//vezmu z zacatku fronty, jakoze hotovo
+                currentTask = tasks.peek();
+                if (currentTask == null){
+                    break;
+                }
+            }
+        }
+        System.out.println(doneGuys);
+    }
+}
+class Employee{
+    String name;
+    int freeTime;
+    int reward;
+    int tasksDone;
+
+    public Employee(String name, int freeTime) {
+        this.name = name;
+        this.freeTime = freeTime;
+        reward = 0;
+        tasksDone = 0;
     }
 
+    @Override
+    public String toString() {
+        return name + " with " + freeTime + " time remaining and with reward: " + reward;
+    }
+}
+class Task{
+    String taskName;
+    int duration;
+
+    public Task(String taskName, int duration) {
+        this.taskName = taskName;
+        this.duration = duration;
+    }
 }
