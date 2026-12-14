@@ -43,8 +43,9 @@ public class RPGQueue {
         team1.add(new Character("Warrior", 50, 10));
         team1.add(new Character("Mage", 30, 15));
         team1.add(new Character("Rogue", 40, 12));
-
         team2.add(new Character("Goofy Bear", 55, 8));
+
+
         team2.add(new Character("Spider", 15, 14));
         team2.add(new Character("AnotherSpider", 15, 14));
         team2.add(new Character("Wolf", 45, 10));

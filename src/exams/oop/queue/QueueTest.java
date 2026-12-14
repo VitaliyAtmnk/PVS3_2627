@@ -22,6 +22,9 @@ public class QueueTest {
 
         */
           //připravte proměnné employees & tasks, oboje fronty
+        Queue<Task> tasks = new LinkedList<>();
+        Queue<Employee> employees = new LinkedList<>();
+
 
         Queue<Employee> employees = new LinkedList<>();
         Queue<Task> tasks = new LinkedList<>();
@@ -140,6 +143,12 @@ class Task {
         this.taskName = taskName;
         this.completeTime = completeTime;
     }
+}
+class Employee{
+    String name;
+    int freeTime;
+    int reward;
+    int tasksDone;
 
     public String getTaskName() {
         return taskName;
