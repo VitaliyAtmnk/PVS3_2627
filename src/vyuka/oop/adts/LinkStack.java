@@ -1,10 +1,10 @@
 package vyuka.oop.adts;
 
-public class LinkStack implements MyStack{
+public class LinkStack<E> implements MyStack<E>{
     MyLink data;
 
     @Override
-    public void push(String item) {
+    public void push(E item) {
         // 1. vzít MyLink
         MyLink curr = data;
 
@@ -19,13 +19,13 @@ public class LinkStack implements MyStack{
     }
 
     @Override
-    public String pop() {
-        return "";
+    public E pop() {
+        return null;
     }
 
     @Override
-    public String peek() {
-        return "";
+    public E peek() {
+        return null;
     }
 
     @Override
@@ -34,15 +34,15 @@ public class LinkStack implements MyStack{
     }
 }
 
-class MyLink {
-    private String current;
+class MyLink<E> {
+    private E current;
     private MyLink next;
 
-    public MyLink(String current) {
+    public MyLink(E current) {
         this.current = current;
     }
 
-    public String getCurrent() {
+    public E getCurrent() {
         return current;
     }
 
@@ -50,7 +50,7 @@ class MyLink {
         return next;
     }
 
-    public void setCurrent(String current) {
+    public void setCurrent(E current) {
         this.current = current;
     }
 

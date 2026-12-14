@@ -12,12 +12,26 @@ public class ComparingBasics {
         }
     }
 
+    static <M extends Comparable<M>> M maxElement(M[] arr) {
+        M max = arr[0];
+
+        for(M prvek : arr) {
+            if(max.compareTo(prvek) < 0) max = prvek;
+        }
+
+        return max;
+    }
+
     public static void main(String[] args) {
         ArrayList<Item> items = new ArrayList<>();
         items.add(new Item("potato", 100, 0.33));
         items.add(new Item("White Monster", 1_000_000, 1.65));
-        items.add(new Item("Mango Monster", 500_000, 1.65));
+        items.add(new Item("Zango Monster Delux", 500_000, 1.65));
         items.add(new Item("Beef Steak", 100_000, 11.5));
+
+        Item[] itemArr = {items.get(0), items.get(1), items.get(2)};
+
+        System.out.println(maxElement(itemArr));
 
         Collections.shuffle(items);
         printList(items);

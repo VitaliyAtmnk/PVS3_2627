@@ -1,20 +1,20 @@
 package vyuka.oop.adts;
 
-public class StringStack implements MyStack{
-    String[] data;
+public class StringStack<E> implements MyStack<E>{
+    E[] data;
     // nekdy zname jako 'top'
     int freeIndex;
 
     private static final int BASE_SIZE = 16;
 
     StringStack() {
-        data = new String[BASE_SIZE];
+        data = (E[]) new Object[BASE_SIZE];
         freeIndex = 0;
     }
 
     // operace pro pridani do zasobniku
     @Override
-    public void push(String toAdd) {
+    public void push(E toAdd) {
         if(freeIndex == data.length) expandArray();
         data[freeIndex] = toAdd;
         freeIndex++;
@@ -23,7 +23,7 @@ public class StringStack implements MyStack{
     private void expandArray() {
         // Získat nové větší pole
         // překopírovat tam vše z předchozího pole
-        String[] newPole = new String[data.length * 2];
+        E[] newPole = (E[]) new Object[data.length * 2];
         for (int i = 0; i < data.length; i++) {
             newPole[i] = data[i];
         }
@@ -32,13 +32,13 @@ public class StringStack implements MyStack{
 
     // vrací anglický slovník
     @Override
-    public String pop() {
+    public E pop() {
         if(isEmpty()) return null;
         freeIndex--;
         return data[freeIndex];
     }
     @Override
-    public String peek(){
+    public E peek(){
         if(isEmpty()) return null;
         return data[freeIndex - 1];
     }

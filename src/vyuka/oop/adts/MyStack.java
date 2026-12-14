@@ -1,11 +1,11 @@
 package vyuka.oop.adts;
 
-public interface MyStack {
+public interface MyStack<E> {
 
-    void push(String item);
+    void push(E item);
     // TODO: Chtělo by nějak mít možnost vracet různé datové typy
-    String pop();
-    String peek();
+    E pop();
+    E peek();
     boolean isEmpty();
 
 }
