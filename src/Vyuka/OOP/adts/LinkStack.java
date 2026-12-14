@@ -5,15 +5,17 @@ public class LinkStack<T> implements MyStack<T>{
 
     @Override
     public void push(T item) {
-        MyLink<T> curr = data;
+        if (data == null) {
+            data = new MyLink<>(item);
+            return;
+        }
 
-        while(curr.getCurrent() != null){
+        MyLink<T> curr = data;
+        while (curr.getNext() != null) {
             curr = curr.getNext();
         }
 
-        curr.setCurrent(item);
-
-        curr.setNext(new MyLink<T>(null));
+        curr.setNext(new MyLink<>(item));
     }
 
     @Override
@@ -33,14 +35,14 @@ public class LinkStack<T> implements MyStack<T>{
 }
 
 class MyLink<T>{
-    private MyLink<T> current;
+    private T current;
     private MyLink<T> next;
 
     public MyLink(T current){
         this.current = current;
     }
 
-    public T getNext() {
+    public MyLink<T> getNext() {
         return next;
     }
 
@@ -52,7 +54,7 @@ class MyLink<T>{
         this.current = current;
     }
 
-    public void setNext(T next){
+    public void setNext(MyLink<T> next){
         this.next = next;
     }
 
