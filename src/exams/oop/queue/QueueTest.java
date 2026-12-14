@@ -1,8 +1,8 @@
 package exams.oop.queue;
 
+import javax.management.Query;
 import java.util.ArrayList;
 import java.util.LinkedList;
-import java.util.List;
 import java.util.Queue;
 
 public class QueueTest {
@@ -33,6 +33,9 @@ public class QueueTest {
 
         */
           //připravte proměnné employees & tasks, oboje fronty
+        Queue<Task> tasks = new LinkedList<>();
+        Queue<Employee> employees = new LinkedList<>();
+
 
         Queue<Employee> employees = new LinkedList<>();
         Queue<Task> tasks = new LinkedList<>();
@@ -64,65 +67,53 @@ public class QueueTest {
         tasks.add(new Task("Patch security vulnerabilities", 80));
         tasks.add(new Task("Calibrate display", 30));
 
+        Task currentTask;
+        Employee currentEmployee;
+
+        ArrayList<Employee> doneGuys = new ArrayList<>();
+
         while (!employees.isEmpty() && !tasks.isEmpty()){
-            Employee firstEmployee = employees.poll();
-            Task firstTask = tasks.peek();
-
-            if (firstEmployee.canDoTask(firstTask)){
-                tasks.poll();
-
-                firstEmployee.freeTime -= firstTask.completeTime;
-                firstEmployee.totalReward += REWARD_Value;
-                firstEmployee.taskCount++;
-
-                employees.offer(firstEmployee);
-            }
-            else {
-                finished.add(firstEmployee);
+            currentEmployee = employees.poll();
+            doneGuys.add(currentEmployee);
+            currentTask = tasks.peek();
+            while (currentEmployee.freeTime >= currentTask.duration){
+                currentEmployee.reward += REWARD_Value;
+                currentEmployee.freeTime -= currentTask.duration;
+                currentEmployee.tasksDone++;
+                tasks.poll();//vezmu z zacatku fronty, jakoze hotovo
+                currentTask = tasks.peek();
+                if (currentTask == null){
+                    break;
+                }
             }
         }
-
-        while (!employees.isEmpty()) {
-            finished.add(employees.poll());
-        }
-
-        for (Employee e : finished){
-            System.out.println(e + ", taskCount=" + e.taskCount + ", totalReward=" + e.totalReward);
-        }
-        System.out.println("Zbývající úkoly: " + tasks.size());
+        System.out.println(doneGuys);
     }
 }
-
 class Employee{
     String name;
     int freeTime;
-    int totalReward;
-    int taskCount;
-
+    int reward;
+    int tasksDone;
 
     public Employee(String name, int freeTime) {
         this.name = name;
         this.freeTime = freeTime;
+        reward = 0;
+        tasksDone = 0;
     }
 
     @Override
     public String toString() {
-        return "Employee{" +
-                "name='" + name + '\'' +
-                ", freeTime=" + freeTime + "}";
-    }
-
-    public boolean canDoTask(Task task){
-        return this.freeTime >= task.completeTime;
+        return name + " with " + freeTime + " time remaining and with reward: " + reward;
     }
 }
-
 class Task{
     String taskName;
-    public int completeTime;
+    int duration;
 
-    public Task(String taskName, int completeTime) {
+    public Task(String taskName, int duration) {
         this.taskName = taskName;
-        this.completeTime = completeTime;
+        this.duration = duration;
     }
 }
