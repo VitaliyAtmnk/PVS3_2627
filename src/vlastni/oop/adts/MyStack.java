@@ -1,9 +1,9 @@
 package vlastni.oop.adts;
 
-public interface MyStack {
-    void push(String toAdd);
-    String pop();
-    String peek();
+public interface MyStack<T> {
+    void push(T toAdd);
+    T pop();
+    T peek();
     boolean isEmpty();
 
 }

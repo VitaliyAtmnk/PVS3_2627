@@ -13,18 +13,27 @@ public class ComparingBasics {
         }
         System.out.println();
     }
+    static <T extends Comparable<T>> T maxElement(T[] arr){
+        T curr = arr[0];
+        for (T elem : arr){
+            if (elem.compareTo(curr)>0) {
+                curr = elem;
+            }
+        }
+        return curr;
+    }
 
 
     public static void main(String[] args) {
         ArrayList<Item> items = new ArrayList<>();
         items.add(new Item("Potato", 100, 0.33));
         items.add(new Item("White Monster", 1_000_000, 1.65));
-        items.add(new Item("Mango Monster", 500_000, 1.65));
+        items.add(new Item("Zango Monster", 500_000, 1.65));
         items.add(new Item("Beef steak", 100_000, 11.5));
 
 //        System.out.println(items);
-
-
+        Item[] itemArray = {items.get(0),items.get(1),items.get(2)};
+        System.out.println(maxElement(itemArray));
         Collections.shuffle(items);
         printList(items);
         //serad, podle defaultniho (prirozeneho) razeni

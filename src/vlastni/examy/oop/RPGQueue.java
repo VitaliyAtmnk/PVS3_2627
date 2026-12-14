@@ -56,13 +56,13 @@ public class RPGQueue {
             //Smycka souboje
             Character currentTeam1Char = team1.peek();
             Character currentTeam2Char = team2.peek();
-            while(currentTeam1Char.isAlive()|| currentTeam2Char.isAlive()){
+            while(currentTeam1Char.isAlive() && currentTeam2Char.isAlive()){
                 currentTeam1Char.attack(currentTeam2Char);
                 currentTeam2Char.attack(currentTeam1Char);
                 if (!currentTeam1Char.isAlive()) {
                     team1.poll();
                 }
-                 else if (!currentTeam2Char.isAlive()){
+                 if (!currentTeam2Char.isAlive()){
                     team2.poll();
                 }
             }

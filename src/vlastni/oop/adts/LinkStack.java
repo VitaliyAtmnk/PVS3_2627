@@ -1,26 +1,30 @@
 package vlastni.oop.adts;
 
-import oop.adts.MyStack;
 
-public class LinkStack implements MyStack {
-    MyLink data;
+import vlastni.oop.adts.generics.GenericLink;
+
+public class LinkStack <T> implements MyStack<T> {
+    GenericLink<T> data;
 
     @Override
-    public void push(String item) {
+     void push(T toAdd) {
         // 1. vzít MyLink
-        MyLink curr = data;
+        GenericLink<T> curr = data;
 
         // 2. zkontrolovat, jestli je v něm místo
-        while(curr.getCurrent() != null){
-            curr = curr.getNext();
+        while(((GenericLink<T>) curr).next != null){
+            curr = curr.next;
         }
 
         // 3. Pokud je prázdný, přidáme hodnotu
-        curr.setCurrent(item);
+        curr.setData(toAdd);
 
         // 4. Vytvořím prázdného souseda
-        curr.setNext(new MyLink(null));
+        curr.setNext(new GenericLink<T>());
     }
+
+
+
 
     @Override
     public String pop() {

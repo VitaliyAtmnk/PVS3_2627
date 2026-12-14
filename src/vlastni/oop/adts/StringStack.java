@@ -1,6 +1,6 @@
 package vlastni.oop.adts;
 
-public class StringStack {
+public class StringStack{
     String[]data;
     // nekdy známe jako 'top'
     int freeIndex;
