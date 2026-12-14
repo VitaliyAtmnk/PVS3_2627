@@ -41,8 +41,9 @@ public class RPGQueue {
         team1.add(new Character("Warrior", 50, 10));
         team1.add(new Character("Mage", 30, 15));
         team1.add(new Character("Rogue", 40, 12));
-
         team2.add(new Character("Goofy Bear", 55, 8));
+
+
         team2.add(new Character("Spider", 15, 14));
         team2.add(new Character("AnotherSpider", 15, 14));
         team2.add(new Character("Wolf", 45, 10));
@@ -53,7 +54,26 @@ public class RPGQueue {
 
         //dokud v obou tymech nekdo jo, bojuje se, nez jeden tym je prazdny
         while (!team1.isEmpty() && !team2.isEmpty()) {
-            //Smycka souboje
+            Character attacker1 = team1.peek();
+            Character attacker2 = team2.peek();
+
+            if (attacker1.isAlive()) //zvlastni pripad - tady by teoreticky nemel nastat
+                attacker1.attack(attacker2);
+
+            if (!attacker2.isAlive()) {
+                System.out.println(attacker2.name + " is defeated!");
+                team2.poll();
+            }
+
+            if (team2.isEmpty()) break;
+
+            if (attacker2.isAlive()) //zvlastni pripad
+                attacker2.attack(attacker1);
+
+            if (!attacker1.isAlive()) {
+                System.out.println(attacker1.name + " is defeated!");
+                team1.poll();
+            }
 
             System.out.println("Team 1: " + team1);
             System.out.println("Team 2: " + team2);

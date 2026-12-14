@@ -92,6 +92,12 @@ public class QueueTest {
             System.out.println("Employee " + employee.name + " made " + employee.totalReward + " from " + employee.tasksCompleted);
         }
     }
+}
+class Employee{
+    String name;
+    int freeTime;
+    int reward;
+    int tasksDone;
 
     static class Employee {
 
