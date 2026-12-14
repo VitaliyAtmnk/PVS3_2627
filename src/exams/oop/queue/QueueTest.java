@@ -1,8 +1,9 @@
 package exams.oop.queue;
 
-import javax.management.Query;
+
 import java.util.ArrayList;
 import java.util.LinkedList;
+import java.util.List;
 import java.util.Queue;
 
 public class QueueTest {
@@ -35,10 +36,6 @@ public class QueueTest {
           //připravte proměnné employees & tasks, oboje fronty
         Queue<Task> tasks = new LinkedList<>();
         Queue<Employee> employees = new LinkedList<>();
-
-
-        Queue<Employee> employees = new LinkedList<>();
-        Queue<Task> tasks = new LinkedList<>();
         List<Employee> finished = new ArrayList<>();
 
           //odkomentujte následující řádky

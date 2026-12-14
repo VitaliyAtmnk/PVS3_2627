@@ -20,6 +20,7 @@ class Character {
      * @param opponent postava, na kterou je utoceno
      */
     public void attack(Character opponent) {
+        opponent.health -= attack;
         System.out.println(name + " attacks " + opponent.name + " for " + attack + " damage!");
         opponent.health -= attack;
     }
@@ -42,6 +43,7 @@ public class RPGQueue {
         team1.add(new Character("Warrior", 50, 10));
         team1.add(new Character("Mage", 30, 15));
         team1.add(new Character("Rogue", 40, 12));
+
         team2.add(new Character("Goofy Bear", 55, 8));
 
 

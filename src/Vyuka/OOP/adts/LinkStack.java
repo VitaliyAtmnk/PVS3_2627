@@ -1,11 +1,11 @@
 package Vyuka.OOP.adts;
 
-public class LinkStack implements MyStack{
-    MyLink data;
+public class LinkStack<T> implements MyStack<T>{
+    MyLink<T> data;
 
     @Override
-    public void push(String item) {
-        MyLink curr = data;
+    public void push(T item) {
+        MyLink<T> curr = data;
 
         while(curr.getCurrent() != null){
             curr = curr.getNext();
@@ -13,17 +13,17 @@ public class LinkStack implements MyStack{
 
         curr.setCurrent(item);
 
-        curr.setNext(new MyLink(null));
+        curr.setNext(new MyLink<T>(null));
     }
 
     @Override
-    public String pop() {
-        return "";
+    public T pop() {
+        return null;
     }
 
     @Override
-    public String peek() {
-        return "";
+    public T peek() {
+        return null;
     }
 
     @Override
@@ -32,27 +32,27 @@ public class LinkStack implements MyStack{
     }
 }
 
-class MyLink{
-    private String current;
-    private MyLink next;
+class MyLink<T>{
+    private MyLink<T> current;
+    private MyLink<T> next;
 
-    public MyLink(String current){
+    public MyLink(T current){
         this.current = current;
     }
 
-    public MyLink getNext() {
+    public T getNext() {
         return next;
     }
 
-    public String getCurrent() {
+    public T getCurrent() {
         return current;
     }
 
-    public void setCurrent(String current) {
+    public void setCurrent(T current) {
         this.current = current;
     }
 
-    public void setNext(MyLink next){
+    public void setNext(T next){
         this.next = next;
     }
 

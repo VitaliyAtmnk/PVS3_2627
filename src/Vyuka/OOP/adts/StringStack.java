@@ -1,19 +1,19 @@
 package Vyuka.OOP.adts;
 
 
-public class StringStack implements MyStack {
-    public String[] data;
+public class StringStack<T> implements MyStack<T> {
+    public T[] data;
     int freeIndex; //'top'
 
     private static final int BASE_SIZE = 16;
 
     StringStack(){
-        data = new String[BASE_SIZE];
+        data = (T[]) new Object[BASE_SIZE];
         freeIndex = 0;
     }
 
     @Override
-    public void push(String toAdd) {
+    public void push(T toAdd) {
         if(freeIndex == data.length){
             expandArray();
         }
@@ -23,7 +23,7 @@ public class StringStack implements MyStack {
     }
 
     private void expandArray(){
-        String[] newPole = new String[(int) (data.length * 2)];
+        T[] newPole = (T[]) new Object[data.length * 2];
 
         for (int i = 0; i < data.length; i++) {
             newPole[i] = data[i];
@@ -33,7 +33,7 @@ public class StringStack implements MyStack {
     }
 
     @Override
-    public String pop() {
+    public T pop() {
         if (isEmpty()) {
             return null;
         } else {
@@ -43,7 +43,7 @@ public class StringStack implements MyStack {
     }
 
     @Override
-    public String peek() {
+    public T peek() {
         if(isEmpty()){
             return null;
         }

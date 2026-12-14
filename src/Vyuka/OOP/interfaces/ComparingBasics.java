@@ -11,6 +11,18 @@ public class ComparingBasics {
         }
     }
 
+    static <M extends Comparable<M>> M maxElement(M[] arr){
+        M max = arr[0];
+
+        for (M prvek : arr){
+            if (max.compareTo(prvek) < 0){
+                max = prvek;
+            }
+        }
+
+        return max;
+    }
+
     public static void main(String[] args) {
         ArrayList<Item> items = new ArrayList<>();
 
@@ -18,6 +30,9 @@ public class ComparingBasics {
         items.add(new Item("bramburky", 500, 2));
         items.add(new Item("Pilsner Urquell 12°", 1000, 1.5));
         items.add(new Item("kure na paprice", 5, 8));
+
+        Item[] itemArray = {items.get(0), items.get(1), items.get(2), items.get(3)};
+        System.out.println(maxElement(itemArray));
 
         printList(items);
         System.out.println("\n");

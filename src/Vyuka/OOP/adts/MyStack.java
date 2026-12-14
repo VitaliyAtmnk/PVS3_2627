@@ -1,8 +1,8 @@
 package Vyuka.OOP.adts;
 
-public interface MyStack {
-    void push(String item);
-    String pop();
-    String peek();
+public interface MyStack<T> {
+    void push(T item);
+    T pop();
+    T peek();
     boolean isEmpty();
 }
