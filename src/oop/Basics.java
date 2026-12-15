@@ -22,6 +22,39 @@ public class Basics {
         return a + b;
     }
 
+
+
+    void swap(int[] arr, int index1, int index2){
+        int tmp = arr[index1];
+        arr[index1] = arr[index2];
+        arr[index2] = tmp;
+    }
+
+    <T> void genericSwap(T[] arr, int index1, int index2){
+        T tmp = arr[index1];
+        arr[index1] = arr[index2];
+        arr[index2] = tmp;
+    }
+
+    <T extends Comparable<T>> T getMaxValue(T x, T y, T z){
+//        if (x > y && x > z){
+//            return x;
+//        } else if (y > z){
+//            return y;
+//        } else {
+//            return z;
+//        }
+
+        if (x.compareTo(y) > 0 && x.compareTo(z) > 0){
+            return x;
+        } else if (y.compareTo(z) > 0){
+            return y;
+        } else {
+            return z;
+        }
+    }
+
+
     public static void main(String[] args) {
         Basics obj = new Basics();
         Basics obj2 = new Basics(1);
