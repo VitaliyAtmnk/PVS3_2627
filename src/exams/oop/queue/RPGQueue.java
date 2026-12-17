@@ -20,8 +20,9 @@ class Character {
      * @param opponent postava, na kterou je utoceno
      */
     public void attack(Character opponent) {
-        System.out.println(name + " attacks " + opponent.name + " for " + attack + " damage!");
-        opponent.health -= attack;
+        //TO-DO: doplnit telo
+        opponent.health -= this.attack;
+        this.health -= opponent.attack;
     }
 
     public boolean isAlive() {
@@ -55,37 +56,25 @@ public class RPGQueue {
 
         //dokud v obou tymech nekdo jo, bojuje se, nez jeden tym je prazdny
         while (!team1.isEmpty() && !team2.isEmpty()) {
-            Character attacker1 = team1.peek();
-            Character attacker2 = team2.peek();
-
-            if (attacker1.isAlive()) //zvlastni pripad - tady by teoreticky nemel nastat
-                attacker1.attack(attacker2);
-
-            if (!attacker2.isAlive()) {
-                System.out.println(attacker2.name + " is defeated!");
-                team2.poll();
-            }
-
-            if (team2.isEmpty()) break;
-
-            if (attacker2.isAlive()) //zvlastni pripad
-                attacker2.attack(attacker1);
-
-            if (!attacker1.isAlive()) {
-                System.out.println(attacker1.name + " is defeated!");
-                team1.poll();
-            }
-
+            //Smycka souboje
+            Character currentTeam1;
+            Character currentTeam2;
             System.out.println("Team 1: " + team1);
             System.out.println("Team 2: " + team2);
             System.out.println("-----------------------------------");
+            currentTeam1 = team1.peek();
+            currentTeam2 = team2.peek();
+            currentTeam1.attack(currentTeam2);
+            if(!currentTeam1.isAlive()) team1.poll();
+            else if(!currentTeam2.isAlive()) team2.poll();
         }
 
         //kdo vyhral? 
         if (team1.isEmpty()) {
             System.out.println("Team 2 wins the battle!");
-        } else {
-            System.out.println("Team 1 wins the battle");
+        }
+        if (team2.isEmpty()) {
+            System.out.println("Team 1 wins the battle!");
         }
     }
 }
